@@ -4,18 +4,18 @@
 <table align="center">
   <tr>
     <td align="center" width="210">
+      <a href="https://peng-luo.com">
+        <img src="figures/peng_luo.png" width="150" alt="Peng Luo"/><br/>
+        <b>Peng Luo</b>
+      </a><br/>
+      <sub>University of Iowa</sub>
+    </td>
+    <td align="center" width="210">
       <a href="https://vezarachan.github.io">
         <img src="figures/xiayin_lou.png" width="150" alt="Xiayin Lou"/><br/>
         <b>Xiayin Lou</b>
       </a><br/>
       <sub>Technical University of Munich</sub>
-    </td>
-    <td align="center" width="210">
-      <a href="https://peng-luo.com">
-        <img src="figures/peng_luo.png" width="150" alt="Peng Luo"/><br/>
-        <b>Peng Luo</b>
-      </a><br/>
-      <sub>MIT Senseable City Lab</sub>
     </td>
   </tr>
 </table>
@@ -25,7 +25,7 @@
 [![PyPI](https://img.shields.io/pypi/v/geoconformal.svg)](https://pypi.org/project/geoconformal/)
 [![Downloads](https://static.pepy.tech/badge/geoconformal)](https://pepy.tech/project/geoconformal)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/geoconformal.svg?label=PyPI%20downloads)](https://pypi.org/project/geoconformal/)
-[![GitHub](https://img.shields.io/github/stars/pengluo/geoconformal?style=social)](https://github.com/pengtum/geoconformal)
+[![GitHub](https://img.shields.io/github/stars/pengtum/geoconformal?style=social)](https://github.com/pengtum/geoconformal)
 [![Live Demo](https://img.shields.io/badge/%F0%9F%8C%90%20Live%20Demo-Open%20app-2ea44f)](https://spatialuncertaintyviz-production.up.railway.app)
 
 **Model-agnostic uncertainty quantification for geospatial prediction.**
@@ -43,16 +43,17 @@
 
 ### Why this matters
 
-A map of predictions is only actionable if it carries a reliable statement of uncertainty. For spatial data that uncertainty has **two levels**, and most tools address only the first:
+A map of predictions is only actionable if it carries a reliable statement of uncertainty. For spatial data that statement has to answer **three questions**, and most tools address only the first:
 
 1. **How uncertain is the prediction at each location?** Model error is *spatially non-stationary* — one global ± error bar overstates confidence in hard regions and wastes it in easy ones. **GeoCP / GeoSIMCP** give a *location-specific* interval by weighting calibration errors toward each test point.
 2. **How much can you trust that interval itself?** Each local interval is estimated from whatever calibration data happens to lie nearby — in data-sparse areas it rests on a handful of points, yet on a map it looks just as authoritative as one backed by hundreds. **GeoBCP** adds a *posterior over the interval* — **uncertainty about the uncertainty** — so "wide because genuinely uncertain" is distinguishable from "wide/narrow but barely supported."
+3. **Do the intervals hold where you map, given how the data were collected?** Calibration data rarely come from a random sample of the places you map: surveys sample some places more often than others, whole counties or cities enter together, monitors sit where access is easy, and models are carried into regions with no data. **GeoUniCP** takes its calibration weights from that observation design, so coverage of the unobserved places holds in finite samples whatever the spatial dependence, and it reports diagnostics instead of a guarantee when no design supports one.
 
-Skipping level 2 is how a "90%" map quietly under-covers exactly where data is thin — and where decisions are riskiest.
+Skipping questions 2 and 3 is how a "90%" map quietly under-covers exactly where data are thin or were not sampled at random — and where decisions are riskiest.
 
-### Two dimensions
+### Three dimensions
 
-The methods sit on **two independent axes** — choose one option on each:
+The methods sit on **three independent axes** — choose one option on each:
 
 **Dimension 1 — how the uncertainty is *localized* (the weighting).** GeoCP and GeoSIMCP are parallel choices:
 - **GeoCP** — geographic distance only (Tobler: nearby ≈ similar).
@@ -67,9 +68,11 @@ The methods sit on **two independent axes** — choose one option on each:
 | **GeoCP** — geographic | `GeoConformalSpatialRegression` | `GeoConformalRegressor(..., bayesian=True)` |
 | **GeoSIMCP** — geo + feature | `GeoSIMConformalSpatialRegression` | engine: `GeoConformalPrediction` + `joint_geo_feature_weights` |
 
-> A third, optional axis is **finite-sample validity**: pass `include_test_atom=True` to guarantee coverage on small / sparse calibration sets — where local data genuinely cannot certify the level the interval becomes `+∞` (an honest abstention).
+> Within GeoCP and GeoSIMCP, **finite-sample validity** is optional: pass `include_test_atom=True` to guarantee coverage on small / sparse calibration sets — where local data genuinely cannot certify the level the interval becomes `+∞` (an honest abstention).
 
-New in 0.3.0. See **[Choosing a method](#choosing-a-method--applicability-guide)** for detailed guidance, and the **[GeoBCP tutorial](example/geobcp_tutorial.ipynb)** for a walkthrough of the second dimension.
+**Dimension 3 — where the validity comes from (the observation design).** Calibration data are rarely a random sample of the places you map. **GeoUniCP** (`GeoUniCP(design=...)`) calibrates with the weights implied by how the observed places were selected — a random sample, unequal inclusion probabilities, strata, whole clusters, or a random audit of a new region — so coverage of the unobserved places holds in finite samples under any spatial dependence, while locality comes from a regression-kriged score. GeoCP is a special case of the same calibration. See **[GeoUniCP](#geounicp-when-the-sample-was-not-drawn-at-random)**.
+
+GeoBCP and the finite-sample atom are new in 0.3.0, GeoUniCP in 0.4.0. See **[Choosing a method](#choosing-a-method--applicability-guide)** for detailed guidance, the **[GeoBCP tutorial](example/geobcp_tutorial.ipynb)** for the second dimension, and [`example/geounicp_quickstart.py`](example/geounicp_quickstart.py) for the third.
 
 ## Installation
 
@@ -702,6 +705,20 @@ If you use this package in your research, please cite:
   year={2026}
 }
 ```
+
+**GeoUniCP** (the `geoconformal.unicp` framework):
+```bibtex
+@article{luo2026geounicp,
+  title={GeoUniCP: Geographic Conformal Prediction Whose Validity Follows the Observation Design},
+  author={Luo, Peng},
+  year={2026},
+  note={Preprint}
+}
+```
+
+## Contact
+
+Questions and suggestions are welcome through [GitHub issues](https://github.com/pengtum/geoconformal/issues) or via [Peng Luo's homepage](https://peng-luo.com).
 
 ## License
 
