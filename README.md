@@ -8,7 +8,8 @@
         <img src="figures/peng_luo.png" width="150" alt="Peng Luo"/><br/>
         <b>Peng Luo</b>
       </a><br/>
-      <sub>University of Iowa</sub>
+      <sub>Assistant Professor, University of Iowa<br/>Trustworthy GeoAI Lab (TrustGeoAI)</sub><br/>
+      <sub><a href="https://peng-luo.com">Homepage</a> · <a href="https://scholar.google.com/citations?user=Okwd550AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/pengtum">GitHub</a></sub>
     </td>
     <td align="center" width="210">
       <a href="https://vezarachan.github.io">
@@ -19,6 +20,13 @@
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="https://peng-luo.com"><img src="https://img.shields.io/badge/%F0%9F%8F%A0%20Homepage-peng--luo.com-1f6feb" alt="Homepage: peng-luo.com"/></a>
+  <a href="https://scholar.google.com/citations?user=Okwd550AAAAJ&amp;hl=en"><img src="https://img.shields.io/badge/Google%20Scholar-Peng%20Luo-4285F4?logo=googlescholar&amp;logoColor=white" alt="Google Scholar: Peng Luo"/></a>
+  <a href="https://github.com/pengtum"><img src="https://img.shields.io/github/followers/pengtum?label=Follow%20%40pengtum&amp;style=social" alt="Follow @pengtum on GitHub"/></a>
+  <a href="https://peng-luo.com/lab.html"><img src="https://img.shields.io/badge/Lab-TrustGeoAI%20%40%20University%20of%20Iowa-FFCD00" alt="Trustworthy GeoAI Lab, University of Iowa"/></a>
+</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
@@ -717,6 +725,8 @@ If you use this package in your research, please cite:
 ```
 
 ## Contact
+
+`geoconformal` is maintained by [Peng Luo](https://peng-luo.com), Assistant Professor in the [School of Earth, Environment, and Sustainability](https://sees.uiowa.edu/) at the University of Iowa and head of the [Trustworthy GeoAI Lab (TrustGeoAI)](https://peng-luo.com/lab.html) ([Homepage](https://peng-luo.com) · [Google Scholar](https://scholar.google.com/citations?user=Okwd550AAAAJ&hl=en) · [GitHub](https://github.com/pengtum)).
 
 Questions and suggestions are welcome through [GitHub issues](https://github.com/pengtum/geoconformal/issues) or via [Peng Luo's homepage](https://peng-luo.com).
 

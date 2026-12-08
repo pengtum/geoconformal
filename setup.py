@@ -7,6 +7,12 @@ setup(
     author='Peng Luo',
     author_email='pengluo@mit.edu',
     url='https://github.com/pengtum/geoconformal',
+    project_urls={
+        'Author homepage': 'https://peng-luo.com',
+        'Google Scholar': 'https://scholar.google.com/citations?user=Okwd550AAAAJ',
+        'Source': 'https://github.com/pengtum/geoconformal',
+        'Issues': 'https://github.com/pengtum/geoconformal/issues',
+    },
     license='MIT',
     packages=find_packages(),
     install_requires=[
