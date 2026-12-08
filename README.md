@@ -3,20 +3,17 @@
 <p align="center"><b>Main contributors</b></p>
 <table align="center">
   <tr>
-    <td align="center" width="210">
-      <a href="https://peng-luo.com">
-        <img src="figures/peng_luo.png" width="150" alt="Peng Luo"/><br/>
-        <b>Peng Luo</b>
-      </a><br/>
-      <sub>Assistant Professor, University of Iowa<br/>Trustworthy GeoAI Lab (TrustGeoAI)</sub><br/>
+    <td align="center" valign="top" width="300">
+      <a href="https://peng-luo.com"><img src="figures/peng_luo.png" width="150" height="150" alt="Peng Luo"/></a><br/>
+      <a href="https://peng-luo.com"><b>Peng Luo</b></a><br/>
+      <sub>Assistant Professor<br/>University of Iowa<br/>Trustworthy GeoAI Lab (TrustGeoAI)</sub><br/>
       <sub><a href="https://peng-luo.com">Homepage</a> · <a href="https://scholar.google.com/citations?user=Okwd550AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/pengtum">GitHub</a></sub>
     </td>
-    <td align="center" width="210">
-      <a href="https://vezarachan.github.io">
-        <img src="figures/xiayin_lou.png" width="150" alt="Xiayin Lou"/><br/>
-        <b>Xiayin Lou</b>
-      </a><br/>
-      <sub>Technical University of Munich</sub>
+    <td align="center" valign="top" width="300">
+      <a href="https://vezarachan.github.io"><img src="figures/xiayin_lou.png" width="150" height="150" alt="Xiayin Lou"/></a><br/>
+      <a href="https://vezarachan.github.io"><b>Xiayin Lou</b></a><br/>
+      <sub>PhD Candidate<br/>Technical University of Munich<br/>Chair of Cartography and Visual Analytics</sub><br/>
+      <sub><a href="https://vezarachan.github.io">Homepage</a> · <a href="https://scholar.google.com/citations?user=a3XN798AAAAJ">Google Scholar</a> · <a href="https://github.com/vezarachan">GitHub</a></sub>
     </td>
   </tr>
 </table>
