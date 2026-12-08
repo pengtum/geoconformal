@@ -211,6 +211,49 @@ X_val, X_test, y_val, y_test, coords_val, coords_test = \
 
 ---
 
+## GeoUniCP: When the Sample Was Not Drawn at Random
+
+GeoCP and GeoSIMCP assume that the calibration locations look like the places you map. Real spatial data are
+rarely collected that way: surveys sample some places with higher probability, whole counties or cities enter
+together, monitors sit where access is easy, and models are carried into regions with no data. **GeoUniCP**
+(`geoconformal.unicp`) takes validity from the observation design and locality from the score:
+
+| How the observed places were selected | `design=` | Calibration weights | Guarantee |
+|---|---|---|---|
+| Simple random sample or random split | `"random"` | equal | mean coverage of the unobserved places ≥ 1 − α |
+| Poisson sample with known inclusion probabilities π | `"poisson"` (pass `pi`) | odds (1 − π)/π | same |
+| Stratified sample | `"stratified"` (pass `strata`) | equal within the target's stratum | same, within strata |
+| Whole clusters (counties, cities) | `"cluster"` (pass `clusters`; `pi` for unequal probabilities) | whole clusters, with a cluster atom | expected misses ≤ α × expected targets |
+| A random audit of a new region | `"audit"` (pass `audit=(X, y, coords)` to `fit`) | equal among the region's places | mean coverage of the region's unaudited places |
+| Convenience sites, fixed networks | `"poisson"` with estimated π | estimated odds | none: diagnostics, `gate=True`, `gamma=` sensitivity |
+
+The guarantees hold in finite samples for any fixed map, hence under any spatial dependence. The default score is
+a regression-kriged residual fitted on the training fold (kriging and residual quantiles are each kept only if
+they help there), so a poor spatial model costs width, not coverage. GeoCP itself is a setting of the same
+calibration (`unicp.localizers.test_centered`), with a kernel centered at the target and no design guarantee.
+
+```python
+from geoconformal import GeoUniCP
+
+# Poisson sample with known inclusion probabilities
+m = GeoUniCP(design="poisson", alpha=0.1).fit(X_obs, y_obs, coords_obs, pi=pi_obs)
+res = m.predict(X_new, coords_new, pi=pi_new)
+res.lower, res.upper, res.frac_infinite
+
+# Cluster sample, and a random audit of a new region
+GeoUniCP(design="cluster").fit(X_obs, y_obs, coords_obs, clusters=county_obs).predict(X_new, coords_new, clusters=county_new)
+GeoUniCP(design="audit").fit(X_src, y_src, coords_src, audit=(X_aud, y_aud, coords_aud)).predict(X_region, coords_region)
+
+# Screen all unobserved places for y > c with false discovery rate control at q (CC-wBH)
+flags = m.screen(X_new, coords_new, c=35.0, q=0.2, pi=pi_new)
+```
+
+Further tools in `geoconformal.unicp`: `designs.audit_size` (how many places to audit, from the exact coverage
+law of a random audit), `weights.estimate_pi` and `weights.overlap_diagnostics` (sites without a known design),
+`robust.gamma_box_quantile` (sensitivity to the weights), `geoscore.fit_geo_score_multi` with `engines.quantile`
+(joint boxes for explanation vectors such as SHAP values). A runnable example is
+`example/geounicp_quickstart.py`.
+
 ## API Reference
 
 ### GeoConformalSpatialRegression (GeoCP)

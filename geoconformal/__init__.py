@@ -22,6 +22,17 @@ Weighted Bayesian CP / GeoBCP (Lou & Luo 2026).
 - weights                : weight-function factories (spatial, adaptive, covariate
                            shift, k-NN, uniform, RBF)
 
+GeoUniCP: validity from the observation design (``geoconformal.unicp``)
+------------------------------------------------------------------------
+Calibration with the exchange weights of the design that selected the observed units
+(random, Poisson with known inclusion probabilities, stratified, whole clusters, or a
+random audit of a new region), with a regression-kriged score for locality. Coverage
+holds on average over the unobserved units in finite samples, under any spatial
+dependence.
+
+- GeoUniCP        : fit / predict / screen
+- GeoUniCPResults : intervals and diagnostics
+
 Quick start (corrected GeoCP / GeoBCP)::
 
     from geoconformal import GeoConformalRegressor
@@ -30,6 +41,13 @@ Quick start (corrected GeoCP / GeoBCP)::
                                 bandwidth=0.15, miscoverage_level=0.1)
     res = reg.geo_conformalize(X_test, y_test, coord_test)              # corrected GeoCP
     bres = reg.geo_conformalize(X_test, y_test, coord_test, bayesian=True, beta=0.9)  # GeoBCP
+
+Quick start (GeoUniCP, Poisson sample with known inclusion probabilities)::
+
+    from geoconformal import GeoUniCP
+
+    m = GeoUniCP(design="poisson", alpha=0.1).fit(X_obs, y_obs, coord_obs, pi=pi_obs)
+    res = m.predict(X_new, coord_new, pi=pi_new)       # res.lower, res.upper
 """
 
 # --- Classic spatial-regression API (stateful) ---
@@ -50,7 +68,11 @@ from .geocp import (
     weights,
 )
 
-__version__ = "0.3.0"
+# --- GeoUniCP: validity from the observation design ---
+from .unicp import GeoUniCP, GeoUniCPResults
+from . import unicp
+
+__version__ = "0.4.0"
 
 __all__ = [
     # classic spatial-regression API
@@ -67,5 +89,9 @@ __all__ = [
     "weighted_quantile",
     "bayesian_weighted_quantile",
     "weights",
+    # GeoUniCP
+    "GeoUniCP",
+    "GeoUniCPResults",
+    "unicp",
     "__version__",
 ]

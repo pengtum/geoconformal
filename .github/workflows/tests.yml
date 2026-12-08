@@ -25,3 +25,4 @@ jobs:
           python tests/test_atom.py
           python tests/test_variants.py
           python tests/test_unified.py
+          python tests/test_unicp.py

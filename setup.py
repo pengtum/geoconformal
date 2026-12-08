@@ -2,8 +2,8 @@ from setuptools import setup, find_packages
 
 setup(
     name='geoconformal',
-    version='0.3.0',
-    description='Geographically Weighted Conformal Prediction Methods (finite-sample-valid GeoCP & Bayesian GeoBCP)',
+    version='0.4.0',
+    description='Geographically Weighted Conformal Prediction Methods (finite-sample-valid GeoCP, Bayesian GeoBCP, and design-based GeoUniCP)',
     author='Peng Luo',
     author_email='pengluo@mit.edu',
     url='https://github.com/pengtum/geoconformal',

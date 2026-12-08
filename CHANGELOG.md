@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0
+
+Added GeoUniCP (`geoconformal.unicp`): geographic conformal prediction whose validity follows the observation
+design. The existing classes and the `geocp` engine are unchanged.
+
+### Added
+- `GeoUniCP` / `GeoUniCPResults` (re-exported at the top level): `fit`, `predict` and `screen` for random,
+  Poisson (known inclusion probabilities), stratified, cluster and audit designs, with the regression-kriged
+  score (`score="geo"`), the studentized or absolute score, and an optional randomized kernel (`kappa`).
+- `unicp.weights` (exchange weights; estimated inclusion probabilities and overlap diagnostics),
+  `unicp.designs` (samplers, the design-inheriting split, the exact coverage law of a random audit and
+  `audit_size`), `unicp.scores`, `unicp.geoscore` (single-output and multi-output regression-kriged scores),
+  `unicp.localizers` (randomized kernel, Mondrian groups, and the target-centered kernels of GeoCP, GeoSIMCP and
+  LSCP), `unicp.engines` (the exchange-weighted quantile with the target's atom), `unicp.cluster` (cluster
+  atom), `unicp.robust` (Gamma sensitivity), `unicp.screening` (weighted conformal p-values, BH, WCS, CC-wBH and
+  clip scores).
+- `tests/test_unicp.py`: equal weights give split CP; the target-centered kernel reproduces the `geocp` engine
+  exactly, with and without the +infinity atom; repeated-sampling checks of coverage under a Poisson sample, a
+  Poisson sample of clusters and the randomized kernel; the audit coverage law against simulation; the false
+  discovery rate of CC-wBH; the estimator for every design. Added to both CI workflows.
+- `example/geounicp_quickstart.py`.
+
 ## 0.3.0
 
 Integrated the finite-sample-valid weighted / Bayesian conformal framework
