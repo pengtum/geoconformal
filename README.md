@@ -57,6 +57,25 @@ Skipping ② and ③ is how a "90%" map quietly under-covers exactly where data 
 
 ---
 
+## What is spatial conformal prediction?
+
+Conformal prediction turns a model's point prediction into a **prediction interval** that is valid for *any* model, using the errors the model makes on a held-out **calibration** set. **Spatial** conformal prediction makes that interval **location-specific**: rather than one global interval, it weights each calibration error by how *close* it is to the point being predicted, so the interval adapts to the local uncertainty.
+
+<p align="center">
+  <img src="figures/what_is_spatial_conformal.png" width="92%" alt="Spatial conformal prediction in four steps: split, calibrate, rank errors, geographically weighted quantile"/>
+</p>
+
+In four steps (above):
+
+1. **Split** the data into training, calibration, and test sets.
+2. **Fit** the model on the training set and record its **errors on the calibration set**.
+3. **Rank** those errors — the nonconformity scores.
+4. For each test location, take a **geographically weighted quantile**: nearby calibration points count more (a distance-decay kernel), giving an interval whose width reflects the *local* error structure.
+
+The result is a map where every location carries its own, honestly-sized interval. *(Figure: Figure 2 of the GeoCP paper — see [Citation](#citation).)*
+
+---
+
 ## The framework
 
 The deepest of the three concerns is **validity**, and it is where the package's most general method, **GeoUniCP** ([Luo, 2026](https://arxiv.org/abs/2612.12519)), lives. Its insight:
@@ -132,18 +151,6 @@ Walkthroughs: **[`example/geoconformal_tutorial.ipynb`](example/geoconformal_tut
 ---
 
 ## Methods in this package
-
-<details>
-<summary><b>New to conformal prediction?</b> (click to expand)</summary>
-
-Traditional models give a **single predicted value** ("the house price is $500K"). Conformal prediction turns that into a **prediction interval** ("between $450K and $550K, with 90% confidence") that is valid for *any* model under an exchangeability assumption. **(a) Standard** CP treats all calibration residuals equally → one global quantile. **(b) Weighted** CP (GeoCP/GeoSIMCP) assigns location-specific weights → each test point gets its own interval.
-
-<p align="center">
-  <img src="figures/concept_of_geocp.png" width="90%" alt="Concept of Conformal Prediction and GeoCP"/>
-</p>
-
-The recipe: **train** your model → **calibrate** (residuals on a held-out set) → **quantify** (a weighted distribution of residuals → an interval per test point).
-</details>
 
 ### ① GeoCP — geographic weighting
 
