@@ -329,17 +329,7 @@ plt.tight_layout(); plt.show()
 
 ## Citation
 
-If you use this package in your research, please cite the relevant work:
-
-**GeoUniCP** — validity from the observation design:
-```bibtex
-@article{luo2026geounicp,
-  title={GeoUniCP: Geographic Conformal Prediction Whose Validity Follows the Observation Design},
-  author={Luo, Peng},
-  year={2026},
-  note={Preprint}
-}
-```
+If you use this package in your research, please cite:
 
 **GeoCP:**
 ```bibtex
@@ -347,14 +337,17 @@ If you use this package in your research, please cite the relevant work:
   title={Geoconformal prediction: a model-agnostic framework for measuring the uncertainty of spatial prediction},
   author={Lou, Xiayin and Luo, Peng and Meng, Liqiu},
   journal={Annals of the American Association of Geographers},
-  volume={115}, number={8}, pages={1971--1998}, year={2025},
+  volume={115},
+  number={8},
+  pages={1971--1998},
+  year={2025},
   publisher={Taylor \& Francis}
 }
 ```
 
 **GeoSIMCP:**
 ```bibtex
-@article{luo2026geosimcp,
+@article{luo2025geosimcp,
   title={Quantifying uncertainty in spatial prediction for nonstationary spatial processes},
   author={Luo, Peng},
   journal={Annals of the American Association of Geographers},
@@ -362,13 +355,23 @@ If you use this package in your research, please cite the relevant work:
 }
 ```
 
-**GeoBCP / Weighted Bayesian Conformal Prediction:**
+**GeoBCP / Weighted Bayesian Conformal Prediction** (the `geoconformal.geocp` framework):
 ```bibtex
 @article{lou2026wbcp,
   title={Weighted Bayesian Conformal Prediction},
   author={Lou, Xiayin and Luo, Peng},
   journal={arXiv preprint arXiv:2604.06464},
   year={2026}
+}
+```
+
+**GeoUniCP** (the `geoconformal.unicp` framework):
+```bibtex
+@article{luo2026geounicp,
+  title={GeoUniCP: Geographic Conformal Prediction Whose Validity Follows the Observation Design},
+  author={Luo, Peng},
+  year={2026},
+  note={Preprint}
 }
 ```
 
